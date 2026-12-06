@@ -1,0 +1,48 @@
+main {
+  max-width: 960px;
+  margin: 30px auto;
+  padding: 24px;
+  font-family: Arial, sans-serif;
+  background: #f5f6f8;
+  border-radius: 12px;
+}
+h1, h2 { color: #a90f32; }
+section, form {
+  background: white;
+  border-radius: 8px;
+  padding: 18px;
+  margin: 16px 0;
+}
+.auth-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+label { display: block; margin-top: 12px; }
+input, select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #aaa;
+  margin-top: 5px;
+}
+button {
+  padding: 9px 14px;
+  margin: 8px 6px 8px 0;
+  background: #a90f32;
+  color: white;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+button:disabled { opacity: .45; cursor: not-allowed; }
+.danger { background: #7d1d28; }
+small { color: #a90f32; }
+.status { min-height: 20px; font-weight: bold; }
+.table-header { display: flex; justify-content: space-between; align-items: center; }
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid #ddd; }
+@media (max-width: 650px) {
+  .auth-fields { grid-template-columns: 1fr; }
+  table { font-size: 14px; }
+}

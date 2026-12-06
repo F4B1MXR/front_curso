@@ -1,0 +1,81 @@
+<main>
+  <h1>{{ title }}</h1>
+
+  <section class="auth">
+    <h2>Acceso</h2>
+    <div class="auth-fields">
+      <label>
+        Usuario
+        <input name="username" [(ngModel)]="username" autocomplete="username">
+      </label>
+      <label>
+        Contraseña
+        <input name="password" type="password" [(ngModel)]="password" autocomplete="current-password">
+      </label>
+    </div>
+    <button type="button" (click)="registrar()" [disabled]="ocupado || autenticado">Registrar estudiante</button>
+    <button type="button" (click)="iniciarSesion()" [disabled]="ocupado || autenticado">Iniciar sesión</button>
+    <button type="button" (click)="cerrarSesion()" [disabled]="ocupado || !autenticado">Cerrar sesión</button>
+  </section>
+
+  <p class="status" role="status">{{ ocupado ? 'Procesando...' : mensaje }}</p>
+
+  <section *ngIf="autenticado">
+    <form #cursoForm="ngForm" (ngSubmit)="guardar()" *ngIf="isAdmin">
+      <h2>{{ id === null ? 'Nuevo curso' : 'Editar curso' }}</h2>
+      <label for="nombre">Nombre</label>
+      <input id="nombre" name="nombre" [(ngModel)]="nombre"
+             required maxlength="100" #nombreControl="ngModel">
+      <small *ngIf="nombreControl.touched && nombreControl.invalid">
+        El nombre es obligatorio.
+      </small>
+
+      <label for="creditos">Créditos (1-6)</label>
+      <input id="creditos" name="creditos" type="number"
+             [(ngModel)]="creditos" min="1" max="6" required #creditosControl="ngModel">
+      <small *ngIf="creditosControl.touched && creditosControl.invalid">
+        Los créditos deben estar entre 1 y 6.
+      </small>
+
+      <label for="estado">Estado</label>
+      <select id="estado" name="estado" [(ngModel)]="estado" required>
+        <option value="ACTIVO">ACTIVO</option>
+        <option value="INACTIVO">INACTIVO</option>
+      </select>
+
+      <div class="actions">
+        <button type="submit" [disabled]="cursoForm.invalid || ocupado">Guardar</button>
+        <button type="button" (click)="limpiar()" [disabled]="ocupado">Cancelar</button>
+      </div>
+    </form>
+
+    <div class="table-header">
+      <h2>Cursos</h2>
+      <button type="button" (click)="cargar()" [disabled]="ocupado">Recargar</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Créditos</th>
+          <th>Estado</th>
+          <th *ngIf="isAdmin">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let curso of cursos">
+          <td>{{ curso.id }}</td>
+          <td>{{ curso.nombre }}</td>
+          <td>{{ curso.creditos }}</td>
+          <td>{{ curso.estado }}</td>
+          <td *ngIf="isAdmin">
+            <button type="button" (click)="editar(curso)" [disabled]="ocupado">Editar</button>
+            <button type="button" class="danger" (click)="eliminar(curso)" [disabled]="ocupado">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</main>
